@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sourced field guide to classical ciphers, modern cryptographic primitives, hashes, signatures, encodings and security protocols.">
+<title>Cipher Archive — Cryptography Field Guide</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0d12;--panel:#111722;--panel2:#151e2b;--line:#273244;--ink:#edf2fa;--muted:#a5b0c0;--accent:#b8c9e4;--accent2:#7897c2;--warn:#e4bd83;--green:#93c9ad;--shadow:0 16px 50px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#192537 0,transparent 36rem),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#b8d0f2;text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}
+header{padding:54px 22px 32px;border-bottom:1px solid var(--line)}.wrap{max-width:1120px;margin:auto}.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-size:.76rem;font-weight:700}.title{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:.5rem 0 1rem}.subtitle{max-width:720px;color:var(--muted);font-size:1.08rem}.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--muted);font-size:.8rem}
+.toolbar{position:sticky;top:0;z-index:5;background:#0b1018eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px}.tools{max-width:1120px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{flex:1 1 260px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink);min-width:200px}.filter{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:999px;cursor:pointer}.filter[aria-pressed=true]{background:#26364c;border-color:#58769d;color:white}
+main{max-width:1120px;margin:34px auto;padding:0 20px 70px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px}.side{position:sticky;top:86px;align-self:start}.side h3{font-size:.75rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}.side a{display:block;color:var(--muted);padding:6px 0;font-size:.91rem}.side a:hover{color:white}.content{min-width:0}
+.notice{border:1px solid #6f5738;background:#211a12;color:#f2dfc4;border-radius:13px;padding:15px 17px;margin-bottom:28px}.notice strong{color:#ffe1b0}
+section{margin:0 0 46px;scroll-margin-top:90px}h2{font-size:1.7rem;letter-spacing:-.025em;margin:0 0 10px}h3{font-size:1.12rem;margin:0 0 6px}.lead{color:var(--muted);margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,var(--panel),#0f141d);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}.card p{color:var(--muted);margin:.55rem 0}.tag{display:inline-block;border:1px solid #35465d;border-radius:6px;padding:2px 7px;color:#bed0e8;font-size:.72rem;margin:0 5px 5px 0}.formula{background:#090e15;border:1px solid #253246;border-radius:9px;padding:10px 12px;overflow:auto;color:#dce7f7;font: .9rem ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}.example{color:var(--green);font-family:ui-monospace,monospace;overflow-wrap:anywhere}.small{font-size:.88rem;color:var(--muted)}.copy{float:right;background:#202d40;border:1px solid #384c68;color:#e7effa;border-radius:7px;padding:4px 9px;cursor:pointer;font-size:.75rem}.source-list{padding-left:22px}.source-list li{margin:9px 0;color:var(--muted)}.source-list strong{color:var(--ink)}
+.playground{background:linear-gradient(145deg,#121c29,#0c1119);border:1px solid #33435a;border-radius:16px;padding:20px}.formrow{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.formrow label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:.85rem}.formrow input,.formrow select,.playground textarea{background:#080d14;border:1px solid #33435a;border-radius:8px;color:var(--ink);padding:9px 11px}.formrow input{width:130px}.playground textarea{width:100%;min-height:92px;resize:vertical}.action{border:1px solid #637d9e;background:#263a54;color:white;padding:9px 14px;border-radius:9px;cursor:pointer}.result{background:#080d14;border:1px solid #33435a;border-radius:9px;padding:13px;min-height:50px;overflow-wrap:anywhere;font-family:ui-monospace,monospace}
+footer{border-top:1px solid var(--line);padding:25px 20px;color:var(--muted);text-align:center;font-size:.85rem}
+@media(max-width:800px){main{grid-template-columns:1fr}.side{position:static;display:flex;gap:10px;overflow:auto;white-space:nowrap;border-bottom:1px solid var(--line);padding-bottom:10px}.side h3{display:none}.side a{padding:5px 9px;background:var(--panel);border:1px solid var(--line);border-radius:999px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Public / Cryptography / Reference 01</div>
+  <h1 class="title">CIPHER<br>ARCHIVE<span style="color:#7897c2">.</span></h1>
+  <p class="subtitle">A field guide to classical ciphers, modern cryptographic building blocks, hashes, authentication, key derivation, encoding and secure protocols. Built for learning; sourced from NIST, the RFC Editor, Stanford cryptography material and Shannon's foundational paper.</p>
+  <div class="meta"><span class="pill">Release 1.0</span><span class="pill">Reviewed 12 Dec 2026</span><span class="pill">No external scripts</span><a class="pill" href="./cipherIndex.txt">Read plain-text index ↗</a></div>
+</div></header>
+<div class="toolbar"><div class="tools">
+  <input class="search" id="search" type="search" placeholder="Search ciphers, algorithms, terms…" aria-label="Search archive">
+  <button class="filter" data-filter="all" aria-pressed="true">All</button>
+  <button class="filter" data-filter="classical" aria-pressed="false">Classical</button>
+  <button class="filter" data-filter="modern" aria-pressed="false">Modern</button>
+  <button class="filter" data-filter="security" aria-pressed="false">Security tools</button>
+  <button class="filter" data-filter="encoding" aria-pressed="false">Encoding</button>
+</div></div>
+<main>
+<nav class="side" aria-label="Archive sections">
+  <h3>Contents</h3>
+  <a href="#foundations">Foundations</a><a href="#classical">Classical ciphers</a><a href="#modern">Modern cryptography</a><a href="#integrity">Hashes & integrity</a><a href="#encoding">Encoding</a><a href="#protocols">Protocols</a><a href="#playground">Mini lab</a><a href="#sources">Sources</a>
+</nav>
+<div class="content">
+  <div class="notice"><strong>Safety and accuracy note.</strong> Classical ciphers are for history and practice, not for protecting real information. For real applications, use maintained cryptographic libraries and authenticated protocols. Never design your own cipher or mode.</div>
+
+  <section id="foundations">
+    <h2>00 / Foundations</h2>
+    <p class="lead">Separate the job each primitive does. Encryption, authentication, signatures, hashing and encoding are not synonyms.</p>
+    <div class="grid">
+      <article class="card" data-cat="security" data-search="plaintext ciphertext key encryption decryption confidentiality">
+        <span class="tag">Vocabulary</span><h3>Plaintext / ciphertext / key</h3>
+        <p><b>Plaintext</b> is the original data. <b>Ciphertext</b> is its encrypted form. A <b>key</b> controls the transformation. Decryption uses the appropriate key to recover plaintext.</p>
+      </article>
+      <article class="card" data-cat="security" data-search="symmetric asymmetric public key private key">
+        <span class="tag">Key models</span><h3>Symmetric vs public-key</h3>
+        <p>Symmetric systems use shared secret key material. Public-key systems use a public/private key pair. RSA, X25519 and Ed25519 have distinct roles and cannot be swapped as though they were the same operation.</p>
+      </article>
+      <article class="card" data-cat="security" data-search="AEAD integrity authentication nonce IV">
+        <span class="tag">Modern design</span><h3>AEAD</h3>
+        <p>Authenticated encryption with associated data protects confidentiality and detects tampering. Associated data is authenticated but not encrypted. AES-GCM and ChaCha20-Poly1305 are examples.</p>
+      </article>
+      <article class="card" data-cat="security" data-search="hash MAC digital signature key derivation KDF">
+        <span class="tag">Security services</span><h3>Hash / MAC / signature / KDF</h3>
+        <p>Hashes create digests. MACs authenticate data using a shared secret. Signatures use private signing and public verification keys. KDFs derive keys from suitable keying material.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="classical">
+    <h2>01 / Classical ciphers</h2>
+    <p class="lead">Substitution replaces symbols; transposition rearranges their positions. These examples are historical and educational only.</p>
+    <div class="grid">
+      <article class="card" data-cat="classical" data-search="Caesar shift ROT ROT13 substitution alphabet">
+        <span class="tag">Substitution</span><span class="tag">26 shifts</span><h3>Caesar / Shift</h3>
+        <p>Rotate each alphabet letter by a fixed number of places. Map A–Z to 0–25.</p>
+        <div class="formula">Eₖ(x) = (x + k) mod 26
+Dₖ(y) = (y − k) mod 26</div>
+        <p class="example">HELLO · shift 3 → KHOOR</p><p class="small">ROT13 is a special 13-place shift. It is simple obfuscation, not security. <a href="https://mathworld.wolfram.com/CaesarsMethod.html">MathWorld reference</a>.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="Atbash reverse alphabet reciprocal substitution">
+        <span class="tag">Substitution</span><h3>Atbash</h3>
+        <p>Reverse the alphabet: A↔Z, B↔Y, C↔X. Applying the same mapping twice restores the original.</p>
+        <div class="formula">E(x) = 25 − x
+HELLO → SVOOL</div><p class="small">A keyless historical substitution; no modern security.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="Affine modular arithmetic substitution inverse gcd">
+        <span class="tag">Substitution</span><h3>Affine cipher</h3>
+        <p>Combine multiplication and addition modulo 26. The multiplier must be invertible modulo 26.</p>
+        <div class="formula">E(x) = (a·x + b) mod 26
+D(y) = a⁻¹·(y − b) mod 26
+Requirement: gcd(a, 26) = 1</div><p class="small">It remains monoalphabetic and is vulnerable to classical analysis.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="Vigenere polyalphabetic repeated keyword Caesar shifts">
+        <span class="tag">Polyalphabetic</span><h3>Vigenère</h3>
+        <p>Repeat a keyword; each key letter sets the shift for the corresponding plaintext letter.</p>
+        <div class="formula">Cᵢ = (Pᵢ + Kᵢ) mod 26
+Pᵢ = (Cᵢ − Kᵢ) mod 26</div><p class="example">ATTACKATDAWN + LEMONLEMONLE → LXFOPVEFRNHR</p><p class="small">A repeated short key creates exploitable structure. <a href="https://crypto.stanford.edu/~blynn/haskell/enigma.html">Stanford educational reference</a>.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="Rail Fence transposition zigzag rails">
+        <span class="tag">Transposition</span><h3>Rail Fence</h3>
+        <p>Write letters in a zigzag across a chosen number of rails, then read row by row. The key is the rail count.</p><p class="small">It rearranges positions rather than replacing letters. It is a puzzle cipher, not modern encryption.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="columnar transposition keyword columns row">
+        <span class="tag">Transposition</span><h3>Columnar transposition</h3>
+        <p>Write plaintext in rows beneath a keyword and read columns in the order determined by the keyword. Padding and repeated-key-letter conventions must be defined.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="Playfair digraph two letter 5 by 5 key square">
+        <span class="tag">Digraph substitution</span><h3>Playfair</h3>
+        <p>Uses a 5×5 keyed square and encrypts pairs of letters. A common convention combines I and J. Pair preparation and same-row / same-column / rectangle rules must be specified.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="Hill cipher matrix linear algebra modulo 26">
+        <span class="tag">Linear algebra</span><h3>Hill cipher</h3>
+        <p>Multiply letter blocks represented as vectors by a key matrix modulo 26.</p><div class="formula">C = K · P mod 26
+K must be invertible modulo 26</div><p class="small">Useful for learning modular matrices, but simple forms are vulnerable to known-plaintext analysis.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="Enigma rotor machine electromechanical substitution">
+        <span class="tag">Rotor machine</span><h3>Enigma</h3>
+        <p>Electromechanical rotors implement substitutions that change as the rotors step. Its history illustrates the importance of procedures, key management and cryptanalysis.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="one time pad OTP XOR perfect secrecy Shannon random key">
+        <span class="tag">Theoretical exception</span><h3>One-time pad</h3>
+        <p>Combine plaintext with a truly random, independent key as long as the message. Perfect secrecy depends on keeping the key secret and never reusing it.</p><div class="formula">C = P XOR K
+P = C XOR K</div><p class="small">The hard part is securely generating, distributing and storing long keys. <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x">Shannon (1949)</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="modern">
+    <h2>02 / Modern cryptography</h2>
+    <p class="lead">These are standardised building blocks. Correct implementation, parameters, nonce rules and protocol composition matter as much as the algorithm name.</p>
+    <div class="grid">
+      <article class="card" data-cat="modern" data-search="AES Advanced Encryption Standard symmetric block cipher 128 192 256 FIPS 197">
+        <span class="tag">Symmetric · block cipher</span><h3>AES</h3>
+        <p>NIST specifies AES-128, AES-192 and AES-256. All use a 128-bit block; the suffix gives key size.</p><div class="formula">AES-128  /  128-bit key
+AES-192  /  192-bit key
+AES-256  /  256-bit key</div><p class="small">AES is a primitive, not a file format. Use a vetted mode such as AES-GCM. <a href="https://csrc.nist.gov/pubs/fips/197/final">NIST FIPS 197</a>.</p>
+      </article>
+      <article class="card" data-cat="modern" data-search="AES GCM GMAC authenticated encryption associated data nonce IV">
+        <span class="tag">AEAD mode</span><h3>AES-GCM</h3>
+        <p>Galois/Counter Mode uses an underlying block cipher to provide authenticated encryption. Associated data is authenticated but remains visible.</p><p class="small">GCM has strict IV requirements. Follow NIST and your library's guidance; do not improvise IV generation. <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST SP 800-38D</a>.</p>
+      </article>
+      <article class="card" data-cat="modern" data-search="ChaCha20 Poly1305 stream cipher AEAD 256 key 96 nonce tag">
+        <span class="tag">Symmetric · AEAD</span><h3>ChaCha20-Poly1305</h3>
+        <p>ChaCha20 generates a keystream; Poly1305 authenticates the ciphertext and associated data. RFC 8439 specifies a 256-bit key, 96-bit nonce and 128-bit tag.</p><p class="small"><strong>Critical:</strong> never reuse a nonce with the same key. <a href="https://www.rfc-editor.org/rfc/rfc8439">RFC 8439</a>.</p>
+      </article>
+      <article class="card" data-cat="modern" data-search="RSA public key OAEP encryption PSS signature PKCS 1">
+        <span class="tag">Public-key</span><h3>RSA</h3>
+        <p>RFC 8017 defines RSA encryption and signature schemes. OAEP is an encryption scheme; PSS is a signature scheme. They are different uses.</p><p class="small">Do not use raw/textbook RSA. Hybrid systems generally use public-key techniques to establish or protect a symmetric key. <a href="https://www.rfc-editor.org/rfc/rfc8017">RFC 8017</a>.</p>
+      </article>
+      <article class="card" data-cat="modern" data-search="X25519 ECDH elliptic curve Diffie Hellman key agreement">
+        <span class="tag">Key agreement</span><h3>X25519</h3>
+        <p>An elliptic-curve Diffie–Hellman function that lets two parties derive shared secret material. It does not itself encrypt messages or authenticate a peer.</p><p class="small">A protocol must authenticate the exchange and derive keys safely. <a href="https://www.rfc-editor.org/rfc/rfc7748">RFC 7748</a>.</p>
+      </article>
+      <article class="card" data-cat="modern" data-search="Ed25519 EdDSA digital signatures public verification">
+        <span class="tag">Digital signature</span><h3>Ed25519</h3>
+        <p>An EdDSA signature scheme using the edwards25519 curve. A private key signs; the corresponding public key verifies. It is not encryption.</p><p class="small"><a href="https://www.rfc-editor.org/rfc/rfc8032">RFC 8032</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="integrity">
+    <h2>03 / Hashes, integrity and key derivation</h2>
+    <p class="lead">A digest, a keyed MAC, a signature and a derived key solve different problems.</p>
+    <div class="grid">
+      <article class="card" data-cat="security" data-search="SHA-2 SHA256 SHA384 SHA512 hash digest FIPS 180-4">
+        <span class="tag">Hash family</span><h3>SHA-2</h3>
+        <p>Specified in NIST FIPS 180-4. SHA-256 produces a 256-bit digest. Hashes are one-way digests, not reversible encryption.</p><p class="small"><a href="https://csrc.nist.gov/pubs/fips/180-4/final">NIST FIPS 180-4</a>.</p>
+      </article>
+      <article class="card" data-cat="security" data-search="SHA3 Keccak SHAKE XOF FIPS 202">
+        <span class="tag">Hash / XOF family</span><h3>SHA-3 and SHAKE</h3>
+        <p>FIPS 202 specifies SHA3-224/256/384/512 and SHAKE128/SHAKE256 extendable-output functions, based on Keccak.</p><p class="small"><a href="https://csrc.nist.gov/pubs/fips/202/final">NIST FIPS 202</a>.</p>
+      </article>
+      <article class="card" data-cat="security" data-search="HMAC MAC keyed hash integrity authenticity RFC 2104">
+        <span class="tag">Message authentication</span><h3>HMAC</h3>
+        <p>A keyed construction using a cryptographic hash. Parties sharing the secret key can check message integrity and authenticity; HMAC does not encrypt.</p><p class="small"><a href="https://www.rfc-editor.org/rfc/rfc2104">RFC 2104</a>.</p>
+      </article>
+      <article class="card" data-cat="security" data-search="HKDF extract expand key derivation RFC 5869">
+        <span class="tag">Key derivation</span><h3>HKDF</h3>
+        <p>An HMAC-based extract-and-expand KDF for deriving purpose-specific keys from suitable keying material. It is not a password-hashing function.</p><p class="small"><a href="https://www.rfc-editor.org/rfc/rfc5869">RFC 5869</a>.</p>
+      </article>
+      <article class="card" data-cat="security" data-search="Argon2id password hashing memory hard salt RFC 9106">
+        <span class="tag">Password hashing</span><h3>Argon2id</h3>
+        <p>A memory-hard password-hashing function. Use a unique random salt per password record and parameters appropriate to the deployment. RFC 9106 provides recommended profiles.</p><p class="small"><a href="https://www.rfc-editor.org/rfc/rfc9106">RFC 9106</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="encoding">
+    <h2>04 / Encoding is not encryption</h2>
+    <p class="lead">These change data representation. Anyone who knows the encoding can reverse it; no secret key is involved.</p>
+    <div class="grid">
+      <article class="card" data-cat="encoding" data-search="Base64 Base32 Base16 hex RFC 4648 encoding">
+        <span class="tag">Data encoding</span><h3>Base64 / Base32 / Base16</h3>
+        <p>Represent arbitrary bytes with printable text alphabets. RFC 4648 defines these formats.</p><div class="formula">foo → Zm9v → foo</div><p class="small">Base64 is not encrypted and is not a cipher. <a href="https://www.rfc-editor.org/rfc/rfc4648">RFC 4648</a>.</p>
+      </article>
+      <article class="card" data-cat="encoding" data-search="ASCII character encoding RFC 20">
+        <span class="tag">Character encoding</span><h3>ASCII</h3>
+        <p>A character encoding / coded character set used to represent text in computing and network interchange. It provides no confidentiality.</p><p class="small"><a href="https://www.rfc-editor.org/rfc/rfc20">RFC 20</a>.</p>
+      </article>
+      <article class="card" data-cat="encoding" data-search="hex hexadecimal bytes representation">
+        <span class="tag">Representation</span><h3>Hexadecimal</h3>
+        <p>Each byte is conventionally shown as two hexadecimal digits. Useful for inspecting bytes, hashes and keys; it does not conceal them.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="protocols">
+    <h2>05 / Protocols and retired choices</h2>
+    <div class="grid">
+      <article class="card" data-cat="modern" data-search="TLS 1.3 protocol secure channel RFC 9846 handshake authentication">
+        <span class="tag">Protocol</span><h3>TLS 1.3</h3>
+        <p>TLS is a secure-channel protocol, not a cipher. It coordinates handshakes, authentication, key establishment, key derivation and protected records.</p><p class="small">Current TLS 1.3 specification as of 12 Dec 2026: <a href="https://www.rfc-editor.org/rfc/rfc9846">RFC 9846 (July 2026)</a>, which obsoletes RFC 8446.</p>
+      </article>
+      <article class="card" data-cat="classical" data-search="DES Data Encryption Standard withdrawn 3DES TDEA deprecated">
+        <span class="tag">Legacy only</span><h3>DES / 3DES (TDEA)</h3>
+        <p>DES is withdrawn. NIST disallowed TDEA for applying new cryptographic protection after 31 Dec 2023; it may still be encountered when processing older protected data.</p><p class="small"><a href="https://www.nist.gov/news-events/news/2023/06/nist-to-withdraw-special-publication-800-67-revision-2">NIST withdrawal notice</a>.</p>
+      </article>
+      <article class="card" data-cat="security" data-search="nonce IV salt secure random checklist custom crypto">
+        <span class="tag">Operational safety</span><h3>Rules that matter</h3>
+        <p>Use a maintained library. Generate keys with a cryptographically secure RNG. Obey nonce rules. Never reuse prohibited key/nonce pairs. Store passwords with a password KDF. Keep secrets out of public repositories.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="playground">
+    <h2>06 / Classical cipher mini-lab</h2>
+    <p class="lead">A small, local browser demo for learning. It only implements Caesar, Atbash and Vigenère on A–Z letters; punctuation and other characters are preserved. It is not suitable for protecting secrets.</p>
+    <div class="playground">
+      <div class="formrow">
+        <label>Cipher<select id="cipher"><option value="caesar">Caesar / Shift</option><option value="atbash">Atbash</option><option value="vigenere">Vigenère</option></select></label>
+        <label>Action<select id="action"><option value="encrypt">Encrypt</option><option value="decrypt">Decrypt</option></select></label>
+        <label id="keyLabel">Shift (0–25)<input id="key" value="3" inputmode="numeric"></label>
+      </div>
+      <label for="inputText" class="small">Input text</label><textarea id="inputText" spellcheck="false">HELLO WORLD</textarea>
+      <div class="formrow"><button class="action" id="run">Transform text</button><button class="filter" id="swap">Use output as input</button><button class="filter" id="clear">Clear</button></div>
+      <div class="small">Output</div><div class="result" id="output" aria-live="polite">KHOOR ZRUOG</div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>07 / Sources and further reading</h2>
+    <p class="lead">Standards and RFCs are the primary references for the modern algorithms. Historical cipher explanations are learning aids. Publication status can change; check the source before using an algorithm in a real system.</p>
+    <ol class="source-list">
+      <li><strong>NIST FIPS 197 — AES.</strong> <a href="https://csrc.nist.gov/pubs/fips/197/final">Official publication</a>. Updated 2023; editorial update with no technical changes to AES.</li>
+      <li><strong>NIST SP 800-38D — GCM and GMAC.</strong> <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">Official publication</a>. NIST notes that a revision is planned.</li>
+      <li><strong>RFC 8439 — ChaCha20 and Poly1305.</strong> <a href="https://www.rfc-editor.org/rfc/rfc8439">RFC Editor</a>.</li>
+      <li><strong>RFC 8017 — RSA / PKCS #1 v2.2.</strong> <a href="https://www.rfc-editor.org/rfc/rfc8017">RFC Editor</a>.</li>
+      <li><strong>RFC 7748 — X25519 and X448.</strong> <a href="https://www.rfc-editor.org/rfc/rfc7748">RFC Editor</a>.</li>
+      <li><strong>RFC 8032 — EdDSA / Ed25519.</strong> <a href="https://www.rfc-editor.org/rfc/rfc8032">RFC Editor</a>.</li>
+      <li><strong>NIST FIPS 180-4 — Secure Hash Standard.</strong> <a href="https://csrc.nist.gov/pubs/fips/180-4/final">Official publication</a>.</li>
+      <li><strong>NIST FIPS 202 — SHA-3 and SHAKE.</strong> <a href="https://csrc.nist.gov/pubs/fips/202/final">Official publication</a>.</li>
+      <li><strong>RFC 2104 — HMAC.</strong> <a href="https://www.rfc-editor.org/rfc/rfc2104">RFC Editor</a>.</li>
+      <li><strong>RFC 5869 — HKDF.</strong> <a href="https://www.rfc-editor.org/rfc/rfc5869">RFC Editor</a>.</li>
+      <li><strong>RFC 9106 — Argon2.</strong> <a href="https://www.rfc-editor.org/rfc/rfc9106">RFC Editor</a>.</li>
+      <li><strong>RFC 4648 — Base encodings.</strong> <a href="https://www.rfc-editor.org/rfc/rfc4648">RFC Editor</a>.</li>
+      <li><strong>Shannon, “Communication Theory of Secrecy Systems” (1949).</strong> <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x">DOI / Bell System Technical Journal</a>.</li>
+      <li><strong>Wolfram MathWorld — Caesar’s Method.</strong> <a href="https://mathworld.wolfram.com/CaesarsMethod.html">Reference</a>.</li>
+      <li><strong>Stanford — From Atbash to Enigma.</strong> <a href="https://crypto.stanford.edu/~blynn/haskell/enigma.html">Educational explanation</a>.</li>
+      <li><strong>RFC 9846 — TLS 1.3 (July 2026).</strong> <a href="https://www.rfc-editor.org/rfc/rfc9846">RFC Editor</a>; current update at review date.</li>
+      <li><strong>NIST — TDEA withdrawal notice.</strong> <a href="https://www.nist.gov/news-events/news/2023/06/nist-to-withdraw-special-publication-800-67-revision-2">Official notice</a>.</li>
+      <li><strong>RFC 20 — ASCII.</strong> <a href="https://www.rfc-editor.org/rfc/rfc20">RFC Editor</a>.</li>
+    </ol>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">CIPHER ARCHIVE · Educational reference · Reviewed 12 December 2026 · <a href="./cipherIndex.txt">Plain-text version</a></div></footer>
+<script>
+(function(){
+  const search=document.getElementById('search');
+  const cards=[...document.querySelectorAll('.card')];
+  const filters=[...document.querySelectorAll('.filter[data-filter]')];
+  let category='all';
+  function filterCards(){
+    const q=search.value.trim().toLowerCase();
+    cards.forEach(card=>{
+      const matchCat=category==='all'||card.dataset.cat===category;
+      const hay=(card.innerText+' '+(card.dataset.search||'')).toLowerCase();
+      card.hidden=!(matchCat&&hay.includes(q));
+    });
+  }
+  search.addEventListener('input',filterCards);
+  filters.forEach(btn=>btn.addEventListener('click',()=>{
+    category=btn.dataset.filter;
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    filterCards();
+  }));
+  const cipher=document.getElementById('cipher'), action=document.getElementById('action');
+  const key=document.getElementById('key'), keyLabel=document.getElementById('keyLabel');
+  const input=document.getElementById('inputText'), output=document.getElementById('output');
+  function updateKeyLabel(){
+    const c=cipher.value;
+    keyLabel.style.display=c==='atbash'?'none':'flex';
+    keyLabel.firstChild.textContent=c==='vigenere'?'Keyword':'Shift (0–25)';
+    key.placeholder=c==='vigenere'?'LEMON':'3';
+    if(c==='vigenere'&&key.value==='3')key.value='LEMON';
+    if(c==='caesar'&&key.value==='LEMON')key.value='3';
+  }
+  cipher.addEventListener('change',updateKeyLabel);
+  function mod(n,m){return ((n%m)+m)%m}
+  function transform(text){
+    const mode=action.value, type=cipher.value, k=key.value.trim();
+    if(type==='vigenere'&&!/^[a-z]+$/i.test(k))throw new Error('Vigenère needs a keyword made of A–Z letters.');
+    if(type==='caesar'&&(!/^\d+$/.test(k)||Number(k)>25))throw new Error('Enter a shift from 0 to 25.');
+    let index=0;
+    return [...text].map(ch=>{
+      const code=ch.charCodeAt(0), upper=code>=65&&code<=90, lower=code>=97&&code<=122;
+      if(!upper&&!lower)return ch;
+      const base=upper?65:97, x=code-base;
+      let y;
+      if(type==='atbash')y=25-x;
+      else if(type==='caesar'){
+        const shift=Number(k)*(mode==='encrypt'?1:-1);
+        y=mod(x+shift,26);
+      }else{
+        const kc=k.toUpperCase().charCodeAt(index%k.length)-65;
+        y=mod(x+(mode==='encrypt'?kc:-kc),26);
+        index++;
+      }
+      return String.fromCharCode(base+y);
+    }).join('');
+  }
+  document.getElementById('run').addEventListener('click',()=>{
+    try{output.textContent=transform(input.value)}
+    catch(e){output.textContent=e.message}
+  });
+  document.getElementById('swap').addEventListener('click',()=>{
+    input.value=output.textContent;
+  });
+  document.getElementById('clear').addEventListener('click',()=>{
+    input.value='';output.textContent='';
+  });
+  updateKeyLabel();
+  document.querySelectorAll('.formula').forEach(el=>{
+    const btn=document.createElement('button');
+    btn.className='copy';btn.type='button';btn.textContent='Copy';
+    btn.addEventListener('click',()=>{
+      const value=el.textContent;
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>btn.textContent='Copied').catch(()=>btn.textContent='Select to copy')}
+      else{btn.textContent='Select to copy'}
+      setTimeout(()=>btn.textContent='Copy',1400);
+    });
+    el.insertAdjacentElement('beforebegin',btn);
+  });
+})();
+</script>
+</body>
+</html>
